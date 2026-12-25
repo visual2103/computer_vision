@@ -4,16 +4,6 @@
 
 **Clasificarea imaginilor medicale (radiografii toracice) si satelitare (EuroSAT)**
 
-Tema de studiu - Viziune Artificiala 2026-2027, Universitatea Tehnica din Cluj-Napoca
-
-![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-2.7-EE4C2C?logo=pytorch&logoColor=white)
-![Jupyter](https://img.shields.io/badge/Jupyter-notebooks-F37626?logo=jupyter&logoColor=white)
-[![EuroSAT](https://img.shields.io/badge/HF-torchgeo%2Feurosat-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/torchgeo/eurosat)
-[![Radiografii](https://img.shields.io/badge/HF-chest--xray--pneumonia-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/datasets/hf-vision/chest-xray-pneumonia)
-
-[Pe scurt](#pe-scurt) · [Cum am lucrat](#cum-am-lucrat) · [Rezultate](#rezultate) · [Optimizari](#optimizari) · [Cum se ruleaza](#cum-se-ruleaza) · [Limitari](#limitari-si-directii-viitoare) · [Surse](#ce-este-preluat-si-de-unde)
-
 <img src="poster/poster.png" alt="Posterul temei" width="900">
 
 <sub>Posterul prezentat in saptamana 14 (click pe imagine pentru marime completa)</sub>
@@ -245,7 +235,6 @@ Ordinea: `01` -> `02` -> `03`.
 | augmentarea afina pe batch | https://pytorch.org/docs/stable/generated/torch.nn.functional.affine_grid.html |
 | decodarea JPEG cu `draft` | https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.draft |
 | GPU Apple (`mps`) | https://pytorch.org/docs/stable/notes/mps.html |
-| badge-urile din antet | https://shields.io |
 
 Restul codului (impartirea datelor, functiile de antrenare si evaluare, experimentele, graficele,
 demo-ul) este scris de noi.
