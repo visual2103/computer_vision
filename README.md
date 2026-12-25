@@ -6,8 +6,6 @@
 
 <img src="poster/poster.png" alt="Posterul temei" width="900">
 
-<sub>Posterul prezentat in saptamana 14 (click pe imagine pentru marime completa)</sub>
-
 </div>
 
 ---
