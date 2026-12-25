@@ -1,0 +1,8 @@
+numpy
+matplotlib
+pillow
+pandas
+pyarrow
+torch>=2.1
+torchvision>=0.16
+jupyter
