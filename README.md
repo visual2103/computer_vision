@@ -72,10 +72,9 @@ Aceeasi structura in ambele notebook-uri, ca sa putem compara domeniile:
 | | EuroSAT (RGB) | Chest X-Ray Images (Pneumonia) |
 |---|---|---|
 | domeniu | imagini satelitare (Sentinel-2) | imagini medicale (radiografii pediatrice) |
-| sursa folosita | Hugging Face Hub: `torchgeo/eurosat` | Hugging Face Hub: `hf-vision/chest-xray-pneumonia` (aceeasi impartire ca pe Kaggle) |
+| descarcat de pe | Hugging Face Hub: `torchgeo/eurosat` | Hugging Face Hub: `hf-vision/chest-xray-pneumonia` (aceeasi impartire ca pe Kaggle) |
 | imagini | 27.000, 64x64, 3 canale | 5.856, dimensiuni variabile, 1 canal |
 | clase | 10, echilibrate | 2, dezechilibrate (~1 normal : 3 pneumonie) |
-| articol | Helber et al., IEEE JSTARS 2019 | Kermany et al., Cell 2018 |
 
 <p align="center">
   <img src="figuri_eurosat/02_exemple_clase.png" alt="Exemple EuroSAT" width="49%">
@@ -150,57 +149,6 @@ Valorile pot varia putin la o noua rulare pe GPU.
   <img src="figuri_comparatie/04_optimizari_cod.png" alt="Optimizari de cod" width="80%">
 </p>
 
-## Cum se ruleaza
-
-```bash
-git clone https://github.com/visual2103/computer_vision.git
-cd computer_vision
-pip install -r requirements.txt
-jupyter notebook
-```
-
-Ordinea: `01` -> `02` -> `03`.
-
-- `01` si `02` descarca singure datele la prima rulare (~94 MB EuroSAT, ~1.2 GB radiografii) si
-  ponderile ResNet-18 (~45 MB).
-- Pe un MacBook Air M2 (8 GB) fiecare dintre ele dureaza aproximativ 20-30 de minute.
-- Pentru o verificare rapida se pune `QUICK_RUN = True` in celula de Setup.
-- `03` ruleaza in cateva secunde: foloseste modelele din `modele/`, rezultatele din `rezultate/` si
-  imaginile din `demo_imagini/`, care sunt deja in repository, deci demo-ul merge si fara sa rulezi
-  01 si 02.
-
-<details>
-<summary><b>Pe Google Colab</b></summary>
-
-1. Se deschide notebook-ul in Colab (File -> Open notebook -> GitHub -> `visual2103/computer_vision`).
-2. Runtime -> Change runtime type -> GPU.
-3. Pentru `03`, in prima celula se cloneaza repository-ul, ca sa existe folderele `modele/`,
-   `rezultate/` si `demo_imagini/`:
-
-   ```python
-   !git clone https://github.com/visual2103/computer_vision.git
-   %cd computer_vision
-   ```
-
-4. *Run all*.
-
-</details>
-
-<details>
-<summary><b>Structura folderului</b></summary>
-
-| fisier / folder | ce contine |
-|---|---|
-| `requirements.txt` | bibliotecile necesare |
-| `data/` | seturile de date descarcate + cache-urile `.npz` (se creeaza automat, nu se pune pe GitHub) |
-| `rezultate/` | metricile salvate in `.json` de notebook-urile 01 si 02 |
-| `modele/` | modelele alese, salvate cu `torch.jit.trace` (pentru demo) |
-| `figuri_*/` | toate graficele, gata de pus pe poster |
-| `demo_imagini/` | cateva imagini de test pentru demo |
-| `poster/` | posterul exportat din Canva |
-
-</details>
-
 ## Limitari si directii viitoare
 
 - [ ] un singur seed pe experiment, deci nu stim cat de mult variaza rezultatele intre rulari
@@ -209,32 +157,3 @@ Ordinea: `01` -> `02` -> `03`.
       primeste tot NORMAL sau PNEUMONIA, uneori cu incredere mare
 - [ ] la radiografii trebuie verificat ce regiuni folosesc modelele (de exemplu cu Grad-CAM)
 - [ ] testare pe radiografii din alte spitale
-
-## Ce este preluat si de unde
-
-<details>
-<summary><b>Lista completa a surselor</b></summary>
-
-| ce | sursa |
-|---|---|
-| setul EuroSAT | P. Helber et al., *EuroSAT: A Novel Dataset and Deep Learning Benchmark for Land Use and Land Cover Classification*, IEEE JSTARS 12(7), 2019; https://github.com/phelber/EuroSAT; https://huggingface.co/datasets/torchgeo/eurosat |
-| setul de radiografii | D. Kermany et al., *Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning*, Cell 172(5), 2018; Mendeley Data doi:10.17632/rscbjbr9sj.2; https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia; https://huggingface.co/datasets/hf-vision/chest-xray-pneumonia |
-| pasii de antrenare, sanity checks, regularizare, grila de transfer learning | Curs 7 Viziune Artificiala 2026-2027; CS231n *Neural Networks Part 3*, https://cs231n.github.io/neural-networks-3/ |
-| structura notebook-urilor, metricile calculate prin numarare | notebook-urile de laborator VA-C04, VA-C05, VA-C06 |
-| CNN in stil VGG (convolutii 3x3 suprapuse) | K. Simonyan, A. Zisserman, ICLR 2015 |
-| Batch Normalization | S. Ioffe, C. Szegedy, ICML 2015 |
-| Dropout | N. Srivastava et al., JMLR 15, 2014 |
-| initializarea He | K. He et al., *Delving Deep into Rectifiers*, ICCV 2015 |
-| Adam | D. Kingma, J. Ba, ICLR 2015 |
-| ResNet-18 si ponderile preantrenate | K. He et al., CVPR 2016; https://pytorch.org/vision/stable/models.html |
-| feature extraction vs. fine-tuning | https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html |
-| ponderile "balanced" pe clase | https://scikit-learn.org/stable/modules/generated/sklearn.utils.class_weight.compute_class_weight.html |
-| indicele Youden (alegerea pragului) | W. J. Youden, *Index for rating diagnostic tests*, Cancer 3(1), 1950 |
-| augmentarea afina pe batch | https://pytorch.org/docs/stable/generated/torch.nn.functional.affine_grid.html |
-| decodarea JPEG cu `draft` | https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.draft |
-| GPU Apple (`mps`) | https://pytorch.org/docs/stable/notes/mps.html |
-
-Restul codului (impartirea datelor, functiile de antrenare si evaluare, experimentele, graficele,
-demo-ul) este scris de noi.
-
-</details>
